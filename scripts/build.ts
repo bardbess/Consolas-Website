@@ -140,7 +140,7 @@ function legalPage(md: string): string {
   const kept = md.trim();
   const banner =
     '<p class="draft" role="note"><strong>Draft.</strong> This is a draft that is being reviewed and is not in force yet. Words in square brackets are still to be filled in or confirmed.</p>';
-  return `    <article class="prose legal">\n${banner}\n${markdown(kept)}\n    </article>`;
+  return `    <article class="wrap prose legal">\n${banner}\n${markdown(kept)}\n    </article>`;
 }
 
 function frontMatter(text: string): { meta: Record<string, string>; content: string } {
@@ -186,6 +186,11 @@ export function build(): Map<string, string> {
   return files;
 }
 
+/** The font files and their licence, copied byte for byte, by path under public/. */
+export function fonts(): Map<string, Buffer> {
+  return new Map(readdirSync(join(SRC, 'fonts')).sort().map((name) => [`fonts/${name}`, readFileSync(join(SRC, 'fonts', name))]));
+}
+
 /** The app's package name, as in server/lib/consolas_web/controllers/app_links_controller.ex. */
 const PACKAGE = 'app.consolas';
 
@@ -212,9 +217,10 @@ export function wellKnown(config: { android_cert_sha256?: unknown; apple_team_id
 
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   rmSync(OUT, { recursive: true, force: true });
-  for (const [path, text] of build()) {
+  const files = new Map<string, string | Buffer>([...build(), ...fonts()]);
+  for (const [path, body] of files) {
     mkdirSync(dirname(join(OUT, path)), { recursive: true });
-    writeFileSync(join(OUT, path), text);
+    writeFileSync(join(OUT, path), body);
   }
-  console.log(`public: ${build().size} files`);
+  console.log(`public: ${files.size} files`);
 }

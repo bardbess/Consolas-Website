@@ -1,134 +1,146 @@
 ---
-title: Consolas: chat for the groups of your church
-description: Consolas gives every group in your church its own chat, with the right people in it and the care a church needs. Built to work with Planning Center.
+title: Consolas: group chat for churches
+description: Consolas gives each group at your church its own chat, and keeps the member list in step with Planning Center.
 body: home
 ---
     <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">For churches and their groups</p>
-        <h1>A chat for every group in your church</h1>
-        <p class="lead">Your small groups, serving teams and ministries each get a place to talk. The people in it are the people in the group, and it stays that way when the group changes.</p>
-        <div class="actions">
-          <a class="button filled" href="mailto:support@consolas.app?subject=Consolas%20for%20our%20church">Talk to us</a>
-          <a class="button tonal" href="#how">See how it works</a>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>A chat for every group at your church</h1>
+          <p class="lead">Bring your home groups, youth leaders and Sunday teams into one app. If you use Planning Center, the member lists come from there.</p>
+          <p><a class="button" href="mailto:support@consolas.app?subject=Consolas%20for%20our%20church">Email us about your church</a></p>
+          <p class="status">We're testing with our first churches, so Consolas isn't in the app stores yet.</p>
         </div>
-        <p class="chip">Now testing with our first churches. Not in the app stores yet.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="phone">
+        <div class="phone" aria-hidden="true">
           <div class="phone-top">
-            <span class="avatar a1">TH</span>
+            <span class="avatar">TH</span>
             <div>
               <p class="phone-title">Tuesday Home Group</p>
               <p class="phone-sub">12 members</p>
             </div>
           </div>
           <div class="phone-chat">
-            <p class="msg theirs"><span class="who">Rachel</span>We're at the Wilsons' this week. Bring a plate if you can!</p>
-            <p class="msg theirs"><span class="who">Tom</span>Can someone pick up Gran from Ellis Street on the way?</p>
+            <p class="msg sage"><span class="who">Rachel</span>We're at the Wilsons' this week. Bring a plate if you can!</p>
+            <p class="msg lilac"><span class="who">Tom</span>Can someone pick up Gran from Ellis Street on the way?</p>
             <p class="msg mine">I can. I'll be there about 6:45.</p>
-            <p class="reaction">🙏 4</p>
+            <p class="msg lilac"><span class="who">Tom</span>Legend. She'll be at the gate with a pavlova</p>
           </div>
-          <div class="phone-compose">Message</div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="features">
-      <div class="section-head">
-        <h2>Everything a group needs, nothing it doesn't</h2>
-        <p>No ads, no feeds and no strangers. Just the people you already do life with.</p>
+    <section class="wrap features" id="features">
+      <h2 class="sr">Features</h2>
+      <div class="feature">
+        <div>
+          <h3>Stop updating the member list</h3>
+          <p>Add someone to a group in Planning Center and they're added to its chat. Take them out of the group and they're out of the chat.</p>
+          <p>If a group isn't in Planning Center, an administrator can set it up in the app.</p>
+        </div>
+        <div class="demo lists" aria-hidden="true">
+          <div>
+            <p class="demo-head">Planning Center</p>
+            <p>Rachel Wilson</p>
+            <p>Tom Hughes</p>
+            <p class="gone">Dan Price</p>
+            <p>Mele Tau</p>
+          </div>
+          <div>
+            <p class="demo-head">The chat</p>
+            <p>Rachel Wilson</p>
+            <p>Tom Hughes</p>
+            <p class="gone">Dan Price</p>
+            <p>Mele Tau</p>
+          </div>
+        </div>
       </div>
-      <div class="cards">
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
-          <h3>Groups that keep up</h3>
-          <p>Connect Planning Center and each group you approve gets a chat. When someone joins or leaves the group there, the chat follows. Groups you run outside Planning Center work too.</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>
-          <h3>Leaders stay in the loop</h3>
-          <p>Choose who can post in each group. Check messages before everyone sees them if you'd like. Members can report a message, and your safeguarding contacts hear about what matters.</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M9 3v4M15 3v4"/></svg>
-          <h3>Serving, sorted</h3>
-          <p>See when you're on next, say yes or let your leader know you can't make it. A team can have its own chat, and it never says who pulled out or why.</p>
-        </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>
-          <h3>Quiet when you want it</h3>
-          <p>Pick what each chat tells you, pause everything until morning, or set quiet hours. An @mention still finds you when it should.</p>
-        </article>
+
+      <div class="feature">
+        <div>
+          <h3>Decide who can post</h3>
+          <p>Let everyone post, keep it to leaders, or have a leader approve each message first. You choose for each group.</p>
+          <p>If something isn't right, anyone in the chat can report it to your church's moderators.</p>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <p class="demo-head">Waiting for approval</p>
+          <p class="msg slate"><span class="who">Grace</span>Selling our old couch, $50. Message me if you're keen</p>
+          <p class="demo-actions"><span class="fake">Decline</span><span class="fake strong">Approve</span></p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Can't serve this week? Say so in the app</h3>
+          <p>See when you're next on, then accept or decline. If you can't make it, your team leaders are told so they can find cover.</p>
+          <p>The rest of the team sees that a place needs filling, but not who pulled out.</p>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <p class="demo-head">What the team sees</p>
+          <p class="notice">Someone is needed as Greeter on Sunday 14 March</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Turn it off for the night</h3>
+          <p>Set quiet hours and get one summary when they end. You can also mute a single chat and leave the rest on.</p>
+        </div>
+        <div class="demo settings" aria-hidden="true">
+          <p><span>New messages</span><span>Mentions and replies</span></p>
+          <p><span>Quiet hours</span><span>9:30 pm to 7:00 am</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="split" id="how">
-      <div class="section-head">
-        <h2>Getting started is simple</h2>
-        <p>You don't need a developer, a designer or a new set of records.</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <h3>Connect Planning Center</h3>
-          <p>An administrator signs in with Planning Center. We read your people and groups, and keep them current. Not on Planning Center? Set up your groups in the app instead.</p>
-        </li>
-        <li>
-          <h3>Choose your groups</h3>
-          <p>Nothing is on until you say so. Approve the groups that should have a chat, and set how each one runs.</p>
-        </li>
-        <li>
-          <h3>Invite your people</h3>
-          <p>Members sign in with their email and a code. There are no passwords to remember, and nobody needs to share a phone number.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="band" id="safety">
-      <div class="section-head">
-        <h2>Built with care for the people in it</h2>
-        <p>Church groups share things that matter. We've tried to treat them that way.</p>
-      </div>
-      <ul class="checks">
-        <li><strong>Adults only.</strong> Consolas is for people 18 and over, checked against your church's records.</li>
-        <li><strong>Your church, kept apart.</strong> Each church's information is held separately from every other church's.</li>
-        <li><strong>No ads, ever.</strong> We don't sell your information, build profiles or train AI on your messages.</li>
-        <li><strong>Clear rules.</strong> Community Standards apply in every chat, and every moderation decision says why.</li>
-        <li><strong>Honest about who can read.</strong> Messages are encrypted on their way to our servers. They aren't end-to-end encrypted, so your church's moderators can read what they need to.</li>
-        <li><strong>Independent.</strong> Consolas works with Planning Center but isn't made by it. Changes you make in Planning Center show up here.</li>
-      </ul>
-    </section>
-
-    <section class="split" id="questions">
-      <div class="section-head">
-        <h2>Questions people ask</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Do we have to use Planning Center?</summary>
-          <p>No. Planning Center makes it easier, because your groups and people come across on their own. Without it, an administrator sets up groups and invites people by email.</p>
-        </details>
-        <details>
-          <summary>Why not just use a group text or a social app?</summary>
-          <p>Those tools don't know who's actually in your group, so lists drift and old members hang around. They also mix church with everything else on your phone. Consolas keeps each chat to the group, with the moderation and safeguarding a church needs.</p>
-        </details>
-        <details>
-          <summary>Can children use it?</summary>
-          <p>No. Consolas is for adults. If your church's records say someone is under 18, they can't sign in.</p>
-        </details>
-        <details>
-          <summary>What does it cost?</summary>
-          <p>There's no charge while we test Consolas with our first churches. If that changes, we'll tell you well ahead of time.</p>
-        </details>
-        <details>
-          <summary>Where do I get the app?</summary>
-          <p>It isn't in the app stores yet. If your church would like to try it, <a href="mailto:support@consolas.app">send us a note</a>.</p>
-        </details>
+    <section class="tint" id="how">
+      <div class="wrap split">
+        <h2>Setting it up</h2>
+        <ol class="steps">
+          <li><strong>Connect Planning Center.</strong> An administrator signs in, and your people and groups come across. Not using it? Create your groups in the app.</li>
+          <li><strong>Choose your groups.</strong> A group only gets a chat when you turn it on.</li>
+          <li><strong>Invite everyone.</strong> They sign in with their email address and a code we send them, so there's no password to remember.</li>
+        </ol>
       </div>
     </section>
 
-    <section class="cta">
-      <h2>Bring your groups together</h2>
-      <p>Tell us about your church, and we'll get back to you.</p>
-      <a class="button filled" href="mailto:support@consolas.app?subject=Consolas%20for%20our%20church">Talk to us</a>
+    <section class="wrap split" id="safety">
+      <h2>Safety and privacy</h2>
+      <dl class="facts">
+        <dt>Your church's moderators can read messages</dt>
+        <dd>Unlike WhatsApp or Signal, Consolas isn't end-to-end encrypted. Messages are encrypted on their way to our servers, and your church can look into one that's been reported.</dd>
+        <dt>Adults only</dt>
+        <dd>You have to be 18 or over to join. We check against your church's records.</dd>
+        <dt>No ads, and we don't sell your information</dt>
+        <dd>We don't build profiles of you or train AI on your messages. Each church's information is kept separate. Read the <a href="/privacy/">privacy notice</a>.</dd>
+        <dt>The same rules in every chat</dt>
+        <dd>Read the <a href="/community-standards/">Community Standards</a>. If a moderator acts on your message, they'll tell you why.</dd>
+      </dl>
+    </section>
+
+    <section class="tint" id="questions">
+      <div class="wrap split">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do we have to use Planning Center?</summary>
+            <p>No. An administrator can set up your groups in the app and invite people by email. With Planning Center, your groups and people come across for you.</p>
+          </details>
+          <details>
+            <summary>Can't we just use WhatsApp?</summary>
+            <p>You can. Consolas is for churches that want chats to match their Planning Center groups, and want a say in what gets posted.</p>
+          </details>
+          <details>
+            <summary>Can children use it?</summary>
+            <p>No. If your church's records say someone is under 18, they can't sign in.</p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>It's free while we test with our first churches. We'll tell you well before that changes.</p>
+          </details>
+          <details>
+            <summary>How do we try it?</summary>
+            <p>Email <a href="mailto:support@consolas.app?subject=Consolas%20for%20our%20church">support@consolas.app</a>. Tell us how many groups you have and whether you use Planning Center.</p>
+          </details>
+        </div>
+      </div>
     </section>

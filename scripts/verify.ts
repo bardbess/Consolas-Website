@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { build, OUT, wellKnown } from './build.ts';
+import { build, fonts, OUT, wellKnown } from './build.ts';
 
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 const built = build();
@@ -17,8 +17,9 @@ const pages = [...built.keys()].filter((f) => f.endsWith('.html'));
 
 describe('the website', () => {
   it('is what npm run build makes, file for file', () => {
-    assert.deepEqual([...files].sort(), [...built.keys()].sort(), 'run npm run build');
+    assert.deepEqual([...files].sort(), [...built.keys(), ...fonts().keys()].sort(), 'run npm run build');
     for (const [path, text] of built) assert.equal(readFileSync(join(OUT, path), 'utf8'), text, `${path}: run npm run build`);
+    for (const [path, bytes] of fonts()) assert.ok(readFileSync(join(OUT, path)).equals(bytes), `${path}: run npm run build`);
   });
 
   it('has its pages: home, help, account deletion, terms, privacy, standards, not found', () => {

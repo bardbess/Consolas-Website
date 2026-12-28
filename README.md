@@ -6,6 +6,7 @@ anywhere else.
 | Folder | What |
 |---|---|
 | `src/` | The pages (`pages/*.html`, each with a short header), the layout around them, and the static files: styles, favicon, `robots.txt` and `_headers` |
+| `src/fonts/` | DM Sans, the app's typeface, and its licence. Served from here, copied as they are |
 | `legal/` | The public text of the Member Terms, Privacy notice and Community Standards |
 | `well-known.json` | The passkey files' values: the Android release certificate's fingerprint and the Apple team id, once they exist |
 | `public/` | What is served, made by `npm run build`. Don't edit it by hand |
