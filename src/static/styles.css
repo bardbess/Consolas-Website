@@ -92,6 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 8px 22px; border-radius: 24px; background: #ffffff; color: #7a3500; font-weight: 600; text-decoration: none; }
 .button:hover { background: #ffe7da; }
 .status { margin-top: 20px; max-width: 28rem; color: var(--on-band-soft); font-size: 1rem; }
+.status a.on-band { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 .phone { margin-top: 24px; padding: 10px 14px 28px; background: var(--surface); color: var(--text); border-radius: 32px 32px 0 0; }
 .phone-top { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); }

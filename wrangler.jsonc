@@ -1,11 +1,14 @@
 // The Consolas website on Cloudflare: static assets only, no Worker script, so every request is
 // served from Cloudflare's edge, free and with no limit, and nothing reaches the app's server.
-// Cloudflare's Workers Builds deploys public/ from every push to main (see the README).
+// Cloudflare's Workers Builds deploys public/ from every push to main (see the README), and
+// builds a pull request's branch as a preview (`wrangler preview`), which needs the
+// `previews` block: empty, so a preview is the same static site.
 {
   "name": "consolas-site",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
