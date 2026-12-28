@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.consolas",
+      "sha256_cert_fingerprints": [
+        "6A:C0:21:0D:73:E8:DD:FF:62:67:5E:4A:48:61:C2:DD:19:FF:35:46:F8:9F:81:14:EE:B1:15:DF:FA:6C:03:7C"
+      ]
+    }
+  }
+]

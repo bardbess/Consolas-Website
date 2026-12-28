@@ -201,7 +201,7 @@ export function wellKnown(config: { android_cert_sha256?: unknown; apple_team_id
   const prints = Array.isArray(config.android_cert_sha256) ? config.android_cert_sha256 : [];
   if (!prints.every((p) => typeof p === 'string' && /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(p))) throw new Error('android_cert_sha256: SHA-256 fingerprints, 32 pairs of hex digits split by colons');
   if (prints.length > 0) {
-    const links = [{ relation: ['delegate_permission/common.get_login_creds'], target: { namespace: 'android_app', package_name: PACKAGE, sha256_cert_fingerprints: prints } }];
+    const links = [{ relation: ['delegate_permission/common.handle_all_urls', 'delegate_permission/common.get_login_creds'], target: { namespace: 'android_app', package_name: PACKAGE, sha256_cert_fingerprints: prints } }];
     out.set('.well-known/assetlinks.json', `${JSON.stringify(links, null, 2)}\n`);
   }
   const team = config.apple_team_id;

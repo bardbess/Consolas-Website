@@ -75,7 +75,7 @@ describe('the website', () => {
     const print = Array.from({ length: 32 }, () => 'AB').join(':');
     const both = wellKnown({ android_cert_sha256: [print], apple_team_id: 'ABCDE12345' });
     const links = JSON.parse(both.get('.well-known/assetlinks.json')!);
-    assert.deepEqual(links[0].relation, ['delegate_permission/common.get_login_creds']);
+    assert.deepEqual(links[0].relation, ['delegate_permission/common.handle_all_urls', 'delegate_permission/common.get_login_creds']);
     assert.equal(links[0].target.package_name, 'app.consolas');
     assert.deepEqual(JSON.parse(both.get('.well-known/apple-app-site-association')!), { webcredentials: { apps: ['ABCDE12345.app.consolas'] } });
     for (const bad of [{ android_cert_sha256: ['ab:cd'] }, { apple_team_id: 'short' }]) assert.throws(() => wellKnown(bad));
