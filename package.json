@@ -1,0 +1,12 @@
+{
+  "name": "consolas-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "verify": "node --test scripts/verify.ts"
+  }
+}
