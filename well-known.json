@@ -1,5 +1,5 @@
 {
-  "comment": "Passkeys are tied to consolas.app (PASSKEY_RP_ID). Fill these once they exist, then run npm run build:site: the release app's signing-certificate SHA-256 fingerprints, and the Apple team id. Until then the two .well-known files are not made.",
-  "android_cert_sha256": [],
+  "comment": "Passkeys are tied to consolas.app (PASSKEY_RP_ID). The release app's signing-certificate SHA-256 fingerprints (add Google Play's app signing key once the app is on Play; keep the server's ANDROID_CERT_SHA256 the same), and the Apple team id. A file is made only once its value exists: run npm run build after a change.",
+  "android_cert_sha256": ["6A:C0:21:0D:73:E8:DD:FF:62:67:5E:4A:48:61:C2:DD:19:FF:35:46:F8:9F:81:14:EE:B1:15:DF:FA:6C:03:7C"],
   "apple_team_id": null
 }
