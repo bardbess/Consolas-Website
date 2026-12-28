@@ -1,0 +1,12 @@
+// The Consolas website on Cloudflare (docs/plans/cloudflare.md): static assets only, no Worker
+// script, so every request is served from Cloudflare's edge, free and with no limit, and nothing
+// reaches the app's server. Copied to the consolas-site repository by `npm run export:site`, and deployed from
+// there by Cloudflare's Workers Builds (docs/plans/cloudflare.md, step 9).
+{
+  "name": "consolas-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
