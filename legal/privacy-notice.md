@@ -1,12 +1,14 @@
 # Consolas privacy notice
 
+Last updated 28 December 2026.
+
 Consolas is a messaging app for churches. It is independent: Planning Center does not make or run it.
 
 This notice describes Consolas as it works today, for churches in New Zealand.
 
 ## Who we are, and who is responsible
 
-- Consolas is run by Bardoe Besselaar, in New Zealand, **[OPERATOR ADDRESS]**.
+- Consolas is run by Bardoe Besselaar, in New Zealand. You can reach us at support@consolas.app, and we give a postal address on request.
 - Privacy officer: Bardoe Besselaar, support@consolas.app.
 - "Your church" means each church you join through Consolas. The app shows which church you are in.
 
@@ -162,7 +164,7 @@ Each group your church approves for the app has a chat. **Messages are not end-t
 
 ## Notifications
 
-A notification says only "Consolas" with "You have a new message" or "Something needs your attention": no name, group or text. You choose how much you are notified in each church and each chat, and you can pause notifications or set quiet hours. For quiet hours we keep the range you choose and your phone's time zone, which says roughly when you stop for the day; while a pause or quiet hours last we keep a note, with no text, of what would have been sent, for at most 7 days, and send one summary when they end. The Activity screen keeps, for 30 days, which replies, reactions and changes to your reports involved you, as ids with no text. To deliver it we send your phone's notification token and that generic content through Expo, then Apple's Push Notification service (iPhone) or Google's Firebase Cloud Messaging (Android). **[TO CONFIRM: notifications are not switched on yet.]**
+A notification says only "Consolas" with "You have a new message" or "Something needs your attention": no name, group or text. You choose how much you are notified in each church and each chat, and you can pause notifications or set quiet hours. For quiet hours we keep the range you choose and your phone's time zone, which says roughly when you stop for the day; while a pause or quiet hours last we keep a note, with no text, of what would have been sent, for at most 7 days, and send one summary when they end. The Activity screen keeps, for 30 days, which replies, reactions and changes to your reports involved you, as ids with no text. To deliver it we send your phone's notification token and that generic content through Expo, then Apple's Push Notification service (iPhone) or Google's Firebase Cloud Messaging (Android). Notifications are not switched on yet: this is how they will work once they are.
 
 ## What stays on your phone
 
@@ -176,8 +178,7 @@ The app keeps a copy of your profile, your group list, the member lists of your 
 - A chat that has not been updated from our server for **30 days** is hidden and erased, and a message you wrote that has waited unsent for 30 days is dropped, when you next open the app.
 - A phone that stays offline keeps what it had, including messages since deleted or removed, until it next connects or that limit passes.
 - The app hides its contents in the phone's recent-apps view (not on Android 12 and earlier). It does not stop screenshots.
-
-**[TO CONFIRM for iOS: the 30-day limit is designed for Android first.]**
+- On an iPhone, and on any phone after it restarts, the 30 days are counted by the phone's own clock.
 
 ## When things are removed
 

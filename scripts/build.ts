@@ -133,14 +133,11 @@ export function markdown(md: string): string {
   return out.join('\n');
 }
 
-/** A draft on the site: its own "not in force" line becomes the banner, and its notes for the lawyer stay in the repo. */
+/** A legal page on the site: legal/ holds only its public text, and its notes for the lawyer stay in the app repo. */
 function legalPage(md: string): string {
-  // legal/ holds only the public text: the app repository's export leaves out each draft's status line and its notes
-  // for the lawyer, and the check below fails if either is here.
-  const kept = md.trim();
-  const banner =
-    '<p class="draft" role="note"><strong>Draft.</strong> This is a draft that is being reviewed and is not in force yet. Words in square brackets are still to be filled in or confirmed.</p>';
-  return `    <article class="wrap prose legal">\n${banner}\n${markdown(kept)}\n    </article>`;
+  // The app repository's export leaves out each draft's status line and its notes for the lawyer, and the check
+  // fails if either is here.
+  return `    <article class="wrap prose legal">\n${markdown(md.trim())}\n    </article>`;
 }
 
 function frontMatter(text: string): { meta: Record<string, string>; content: string } {

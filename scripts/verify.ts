@@ -61,11 +61,12 @@ describe('the website', () => {
     }
   });
 
-  it('shows every legal page as a draft, without the notes for the lawyer', () => {
+  it('shows every legal page as published: dated, with no draft banner, blank or notes for the lawyer', () => {
     for (const p of ['terms/index.html', 'privacy/index.html', 'community-standards/index.html']) {
       const html = built.get(p)!;
-      assert.match(html, /class="draft"/, p);
-      assert.doesNotMatch(html, /Open questions for the lawyer|not to be published/i, p);
+      assert.match(html, /Last updated \d{1,2} [A-Z][a-z]+ \d{4}\./, p);
+      assert.doesNotMatch(html, /class="draft"|not in force|Open questions for the lawyer|not to be published/i, p);
+      assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /\[[^\]]*\]/, p);
     }
   });
 

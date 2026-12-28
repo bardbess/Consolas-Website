@@ -158,7 +158,6 @@ a:hover { text-decoration-thickness: 2px; }
 .prose a, .prose code { overflow-wrap: anywhere; }
 .prose code { padding: 1px 6px; border-radius: 4px; background: var(--tint); font-size: .9em; }
 .prose blockquote { margin: 0 0 16px; padding-left: 20px; border-left: 3px solid var(--line); }
-.prose .draft { margin-bottom: 32px; padding: 14px 18px; border-radius: 8px; background: var(--notice); color: var(--on-notice); }
 .prose .table { max-width: none; margin: 0 0 24px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9688rem; line-height: 1.5; }
 th, td { min-width: 9rem; padding: 12px 20px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

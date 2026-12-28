@@ -1,5 +1,7 @@
 # Member Terms
 
+Last updated 28 December 2026.
+
 Consolas is run by Bardoe Besselaar, in New Zealand ("we", "us"). "Your church" means each church you join through Consolas. The app shows which church you are in.
 
 These terms are between you and us. Your church has its own agreement with us, and it decides who belongs and how its groups run.
@@ -153,4 +155,4 @@ New Zealand law applies to these terms. If you have a problem with us, email sup
 
 ## Contact
 
-Bardoe Besselaar, [operator address], support@consolas.app.
+Bardoe Besselaar, New Zealand, support@consolas.app. We give a postal address on request.

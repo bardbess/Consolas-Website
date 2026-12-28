@@ -1,5 +1,7 @@
 # Community Standards
 
+Last updated 28 December 2026.
+
 These Standards apply to everyone in Consolas, in every chat, including leaders, moderators and church administrators. No church or group can switch them off. A group may add its own rules.
 
 A moderator who acts on a message or a person says which Standard or group rule applies.
