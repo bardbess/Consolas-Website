@@ -134,6 +134,7 @@ a:hover { text-decoration-thickness: 2px; }
 .steps li::marker { font-weight: 600; color: var(--primary); }
 .facts dd { margin-top: 4px; color: var(--text-soft); }
 .facts dd + dt { margin-top: 24px; }
+.split p + .facts { margin-top: 24px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { padding-block: 14px; font-weight: 600; cursor: pointer; }
 .faq details:first-child summary { padding-top: 2px; }
