@@ -46,7 +46,8 @@ describe('the website', () => {
         ...[...body.matchAll(/<link[^>]*\shref="([^"]+)"/g)].map((m) => m[1]!),
         ...[...body.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]!),
       ];
-      for (const url of loads) assert.match(url, /^\/[a-z0-9./-]*$/, `${name} loads ${url}`);
+      // A reference inside the same file, such as the logo's url(#g0) gradients, loads nothing.
+      for (const url of loads) assert.match(url, /^(\/[a-z0-9./-]*|#[a-z0-9_-]+)$/i, `${name} loads ${url}`);
       assert.doesNotMatch(body, /@import/, name);
       assert.doesNotMatch(body, /api\.consolas\.app/, name);
       // A link out is a plain https link a person follows.
