@@ -74,8 +74,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* The brand: the mark in its own colours beside the name, in lower case, in Fredoka (design plan 9.1). */
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font-family: var(--brand-font); font-size: 1.625rem; font-weight: 600; letter-spacing: -.01em; }
 .brand-mark { width: 34px; height: 34px; }
-.nav { display: flex; gap: 20px; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-size: 1rem; }
+.nav { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-size: 1rem; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 .page .bar { border-bottom: 1px solid var(--line); }
 .home .bar, .hero { background: var(--surface); }
@@ -128,7 +128,8 @@ strong.preview { color: var(--text); }
 .tabs { position: absolute; inset: auto 0 0; display: flex; justify-content: space-around; padding: 10px 12px 18px; background: var(--sand); font-size: .75rem; font-weight: 600; color: var(--text-soft); }
 .tabs span { padding: 6px 16px; border-radius: 16px; }
 .tabs .on { background: var(--selected); color: var(--on-mine); }
-.float-card { position: absolute; left: -2.5rem; bottom: 28px; width: 15.5rem; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line-soft); border-radius: 20px; background: var(--card); color: var(--text); transform: rotate(2deg); }
+/* Beside the phone, above its tab bar, so the bar and the compose button stay in view. */
+.float-card { position: absolute; left: -4rem; bottom: 150px; width: 15.5rem; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line-soft); border-radius: 20px; background: var(--card); color: var(--text); transform: rotate(2deg); }
 .float-head { font-size: .8125rem; font-weight: 600; color: var(--text-soft); }
 .float-card .msg { max-width: 100%; font-size: .875rem; }
 
@@ -219,7 +220,9 @@ th, td { min-width: 9rem; padding: 12px 20px 12px 0; border-bottom: 1px solid va
   .hero-grid, .feature, .split { grid-template-columns: minmax(0, 1fr); }
   .hero-text { padding-block: 32px 16px; }
   .hero-art { padding-block: 8px 48px; }
-  .float-card { left: 0; }
+  /* On a narrow screen the card sits under the phone instead of over it. */
+  .float-card { position: relative; left: auto; bottom: auto; width: min(18rem, 100%); margin: 20px auto 0; transform: none; }
+  .hero-art::before { inset: 10% -12% 22% 6%; }
   .features { padding-block: 8px; }
   .feature { padding-block: 40px; }
   .demo { max-width: 26rem; }
