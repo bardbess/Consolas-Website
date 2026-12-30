@@ -1,6 +1,6 @@
 # Consolas privacy notice
 
-Last updated 28 December 2026.
+Last updated 31 December 2026.
 
 Consolas is a messaging app for churches. It is independent: Planning Center does not make or run it.
 
@@ -242,6 +242,7 @@ These companies run parts of Consolas for us. Each may use the information only 
 | Resend | Sending sign-in codes and invitations | Your email address and the email | United States |
 | Expo, then Apple or Google | Delivering notifications | Your phone's notification token and a fixed line of text, never a message, name or group | United States |
 | Google (Gmail) | Our support mailbox | What you send to support@consolas.app | United States |
+| Sentry (Functional Software, a United States company) | Finding faults in the phone app | If the app crashes: the error, the app version, and the phone's model and system. Never your name, email address, messages or church | The United States or Germany, not chosen yet. Crash reports are not switched on yet |
 
 Planning Center (Ministry Centered Technologies, a United States company) holds your church's records under its own agreement with your church. We read them, and send back only your answer to a serving request.
 
