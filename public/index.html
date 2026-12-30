@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consolas: group chat for churches</title>
   <meta name="description" content="People were made to speak to one another. Consolas gives every group at your church its own chat, kept in step with Planning Center, with leaders choosing how each one runs.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FBF9F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FCFAF6">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -17,7 +16,7 @@
     <div class="wrap bar-inner">
       <a class="brand" href="/" aria-label="Consolas home">
         <img class="brand-mark" src="/logo.svg" alt="" width="34" height="34">
-        <span>Consolas</span>
+        <span>consolas</span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="/#why">Why it matters</a>
@@ -40,19 +39,32 @@
           <p class="status">Already in a church on Consolas? <a href="https://web.consolas.app">Use it in your browser</a>, and add it to your phone's Home Screen to use it like an app.</p>
           <p class="status">The iPhone and Android apps aren't in the app stores yet, while we test with our first churches.</p>
         </div>
-        <div class="phone" aria-hidden="true">
-          <div class="phone-top">
-            <span class="avatar">TH</span>
-            <div>
-              <p class="phone-title">Tuesday Home Group</p>
-              <p class="phone-sub">12 members</p>
+        <div class="hero-art">
+          <div class="device" role="img" aria-label="The Consolas Chats screen: Tuesday Home Group with three unread messages, then Worship Team, Youth Leaders, Men's Breakfast and Prayer Ministry, with three messages waiting for review.">
+            <div class="screen">
+              <p class="status"><span>9:41</span><span class="status-dots"></span></p>
+              <div class="top">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span class="search"><svg class="ico small" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Search St Mark's</span>
+                <span class="church">SM</span>
+              </div>
+              <p class="chips"><span class="chip on">All</span><span class="chip">Unread</span><span class="chip">Groups</span><span class="chip">Teams</span></p>
+              <p class="review"><svg class="ico small" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>3 to review</span><span class="chev">›</span></p>
+              <ul class="rows">
+                <li><span class="av sage">TH</span><span class="row-main"><span class="row-line"><strong>Tuesday Home Group</strong><span class="time new">9:41</span></span><span class="row-line"><strong class="preview">Rachel: We're at the Wilsons' this week</strong><span class="count">3</span></span></span></li>
+                <li><span class="av slate">WT</span><span class="row-main"><span class="row-line"><strong>Worship Team</strong><span class="time">9:02</span></span><span class="row-line"><span class="preview">You: I can bring the key</span></span></span></li>
+                <li><span class="av clay">YL</span><span class="row-main"><span class="row-line"><strong>Youth Leaders</strong><span class="time new">8:15</span></span><span class="row-line"><strong class="preview">Mele: Permission slips are in the hall</strong><span class="count">1</span></span></span></li>
+                <li><span class="av sand-tone">MB</span><span class="row-main"><span class="row-line"><strong>Men's Breakfast</strong><span class="time">Mon</span></span><span class="row-line"><span class="preview">Pete: Thanks all</span><span class="count muted">2</span></span></span></li>
+                <li><span class="av lilac">PM</span><span class="row-main"><span class="row-line"><strong>Prayer Ministry</strong><span class="time">Sun</span></span><span class="row-line"><span class="preview">Only leaders post</span></span></span></li>
+              </ul>
+              <span class="compose"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              <p class="tabs"><span>Home</span><span class="on">Chats</span><span>Gather</span></p>
             </div>
           </div>
-          <div class="phone-chat">
-            <p class="msg sage"><span class="who">Rachel</span>We're at the Wilsons' this week. Bring a plate if you can!</p>
-            <p class="msg lilac"><span class="who">Tom</span>Can someone pick up Gran from Ellis Street on the way?</p>
+          <div class="float-card" aria-hidden="true">
+            <p class="float-head">Tuesday Home Group</p>
+            <p class="msg sage"><span class="who">Tom · Leader</span>Can someone pick up Gran from Ellis Street on the way?</p>
             <p class="msg mine">I can. I'll be there about 6:45.</p>
-            <p class="msg lilac"><span class="who">Tom</span>Legend. She'll be at the gate with a pavlova</p>
           </div>
         </div>
       </div>
