@@ -83,10 +83,11 @@ describe('the website', () => {
     assert.match(built.get('_headers')!, /\/\.well-known\/apple-app-site-association\n {2}Content-Type: application\/json/);
   });
 
-  it('says so in its headers: nothing but its own files, never framed', () => {
+  it('says so in its headers: nothing but its own files, never framed, HTTPS only', () => {
     const headers = built.get('_headers')!;
     assert.match(headers, /default-src 'none'/);
     assert.match(headers, /frame-ancestors 'none'/);
     assert.match(headers, /X-Content-Type-Options: nosniff/);
+    assert.match(headers, /Strict-Transport-Security: max-age=31536000/);
   });
 });

@@ -6,6 +6,8 @@
   Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  # Browsers keep to HTTPS for this host for a year, as api. and web. already ask for themselves.
+  Strict-Transport-Security: max-age=31536000
 
 # Checked again on every visit (a quick 304 when unchanged), so a new page never meets an old stylesheet.
 /styles.css
