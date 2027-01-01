@@ -183,9 +183,11 @@ export function build(): Map<string, string> {
   return files;
 }
 
-/** The font files and their licence, copied byte for byte, by path under public/. */
+/** The font files and their licence, and the pictures, copied byte for byte, by path under public/. */
 export function fonts(): Map<string, Buffer> {
-  return new Map(readdirSync(join(SRC, 'fonts')).sort().map((name) => [`fonts/${name}`, readFileSync(join(SRC, 'fonts', name))]));
+  return new Map(
+    ['fonts', 'images'].flatMap((dir) => readdirSync(join(SRC, dir)).sort().map((name): [string, Buffer] => [`${dir}/${name}`, readFileSync(join(SRC, dir, name))])),
+  );
 }
 
 /** The app's package name, as in server/lib/consolas_web/controllers/app_links_controller.ex. */
