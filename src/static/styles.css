@@ -19,6 +19,9 @@
   --on-action: #ffffff;
   /* The logo's own orange: dots and lines with nothing written on them. */
   --accent: #d96834;
+  /* The sign-in screen's orange and the line-drawn emoji on it, as in the app's theme. */
+  --poster: #c2521d;
+  --poster-pattern: #b34917;
   --surface: #fcfaf6;
   --sand: #f3efe7;
   --sand-high: #ece6da;
@@ -94,7 +97,11 @@ a:hover { text-decoration-thickness: 2px; }
 .status { margin-top: 20px; max-width: 28rem; color: var(--text-soft); font-size: 1rem; }
 
 .hero-art { position: relative; padding-block: 48px 56px; }
-.hero-art::before { content: ""; position: absolute; inset: 14% -12% 8% 6%; border-radius: 48px; background: var(--sand); }
+/* Behind the phone, the app's sign-in orange with its emoji, drawn in a darker orange. */
+.hero-art::before, .hero-art::after { content: ""; position: absolute; inset: 14% -12% 8% 6%; z-index: 0; border-radius: 48px; }
+.hero-art > * { z-index: 1; }
+.hero-art::before { background: var(--poster); }
+.hero-art::after { background: var(--poster-pattern); -webkit-mask: url(/images/emoji-wallpaper.png) 0 0 / 372px 372px repeat; mask: url(/images/emoji-wallpaper.png) 0 0 / 372px 372px repeat; }
 .device { position: relative; width: min(20.5rem, 100%); margin-inline: auto; padding: 10px; border-radius: 46px; background: var(--text); transform: rotate(-3deg); }
 .screen { position: relative; overflow: hidden; height: 38rem; border-radius: 36px; background: var(--surface); color: var(--text); font-size: .875rem; line-height: 1.35; }
 .screen p { margin: 0; }
@@ -222,7 +229,7 @@ th, td { min-width: 9rem; padding: 12px 20px 12px 0; border-bottom: 1px solid va
   .hero-art { padding-block: 8px 48px; }
   /* On a narrow screen the card sits under the phone instead of over it. */
   .float-card { position: relative; left: auto; bottom: auto; width: min(18rem, 100%); margin: 20px auto 0; transform: none; }
-  .hero-art::before { inset: 10% -12% 22% 6%; }
+  .hero-art::before, .hero-art::after { inset: 10% -12% 22% 6%; }
   .features { padding-block: 8px; }
   .feature { padding-block: 40px; }
   .demo { max-width: 26rem; }
