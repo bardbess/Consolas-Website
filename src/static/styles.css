@@ -80,6 +80,8 @@ a:hover { text-decoration-thickness: 2px; }
 .nav { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-size: 1rem; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.nav .nav-button { min-height: 40px; align-self: center; padding: 0 18px; border-radius: 20px; background: var(--action); color: var(--on-action); font-weight: 600; }
+.nav .nav-button:hover { background: var(--action-hover); text-decoration: none; }
 .page .bar { border-bottom: 1px solid var(--line); }
 .home .bar, .hero { background: var(--surface); }
 .home .bar { border-bottom: 1px solid var(--line-soft); }
@@ -168,18 +170,14 @@ strong.preview { color: var(--text); }
 .feature .settings p { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; margin: 0; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .settings span:last-child { color: var(--text-soft); }
 
-/* Why it matters: the case in a few short points, each with its verse */
+/* Why Consolas: the case in a few short points */
 .why { padding-block: 72px 56px; }
 .why-head { max-width: 44rem; }
 .why-head p { margin-top: 16px; color: var(--text-soft); font-size: 1.1875rem; line-height: 1.55; }
 .why-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 40px 48px; margin-top: 48px; }
 .why-points h3 { margin-bottom: 10px; }
 .why-points p { color: var(--text-soft); }
-.verse { margin-top: 14px; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--text); font-size: 1rem; line-height: 1.5; }
-.verse cite { display: block; margin-top: 4px; color: var(--text-soft); font-size: .875rem; font-style: normal; }
-.why-close { margin-top: 48px; max-width: 44rem; font-size: 1.1875rem; line-height: 1.55; }
 .why + .features { border-top: 1px solid var(--line); }
-.credit { margin-top: 32px; color: var(--text-soft); font-size: .8125rem; line-height: 1.5; }
 
 /* Heading on the left, content on the right */
 .split { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 48px; row-gap: 24px; padding-block: 64px; }
@@ -238,43 +236,14 @@ th, td { min-width: 9rem; padding: 12px 20px 12px 0; border-bottom: 1px solid va
   .why-points { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
 }
 
-/* Polish: small transitions everywhere, and motion only for people who haven't asked for less. */
-.button { transition: background-color .2s ease, translate .2s ease, box-shadow .2s ease; }
-.button:hover { translate: 0 -1px; box-shadow: 0 6px 16px -8px rgb(162 64 15 / .55); }
-.button:active { translate: 0 0; box-shadow: none; }
+/* Motion, kept to what helps: colours ease on hover, and in the picture the reply arrives once, as it would in a chat.
+   Words never wait for an animation, and nothing moves for people who ask for less motion. */
+.button, .nav-button { transition: background-color .2s ease; }
 .button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .faq summary { transition: color .15s ease; }
 .faq summary:hover { color: var(--primary); }
-.demo { transition: translate .3s ease; }
-.feature:hover .demo { translate: 0 -3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-  @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-  @keyframes appear { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-  @keyframes lift { from { translate: 0 24px; } to { translate: 0 0; } }
-  @keyframes pop { 0%, 100% { scale: 1; } 50% { scale: 1.2; } }
-
-  /* On arrival: the words, then the phone, then the card's two messages one after the other. */
-  .hero-text > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
-  .hero-text > :nth-child(2) { animation-delay: .06s; }
-  .hero-text > :nth-child(3) { animation-delay: .12s; }
-  .hero-text > :nth-child(n+4) { animation-delay: .18s; }
-  /* The phone only rises, so the orange never shows through it. */
-  .device { animation: lift .8s .1s cubic-bezier(.2, .7, .2, 1) both; }
-  .hero-art::before, .hero-art::after { animation: appear .8s both; }
-  .float-card { animation: rise .6s .55s cubic-bezier(.2, .7, .2, 1) both, drift 7s 1.4s ease-in-out infinite; }
-  .float-card .msg { animation: appear .45s cubic-bezier(.2, .7, .2, 1) both; }
-  .float-card .msg:nth-of-type(2) { animation-delay: .9s; }
-  .float-card .msg:nth-of-type(3) { animation-delay: 1.6s; }
-  .screen .count:not(.muted) { animation: pop .5s 1.4s ease-in-out both; }
-
-  /* Further down, each part settles in as it scrolls into view, where the browser can tie motion to scrolling. */
-  @supports (animation-timeline: view()) {
-    .why-points > div, .feature, .facts dt, .facts dd, .steps li, .faq details {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
+  @keyframes arrive { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+  .float-card .msg.mine { animation: arrive .4s 1.2s ease-out both; }
 }
