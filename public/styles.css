@@ -237,3 +237,42 @@ th, td { min-width: 9rem; padding: 12px 20px 12px 0; border-bottom: 1px solid va
   .why { padding-block: 48px 40px; }
   .why-points { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
 }
+
+/* Polish: small transitions everywhere, and motion only for people who haven't asked for less. */
+.button { transition: background-color .2s ease, translate .2s ease, box-shadow .2s ease; }
+.button:hover { translate: 0 -1px; box-shadow: 0 6px 16px -8px rgb(162 64 15 / .55); }
+.button:active { translate: 0 0; box-shadow: none; }
+.button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.faq summary { transition: color .15s ease; }
+.faq summary:hover { color: var(--primary); }
+.demo { transition: translate .3s ease; }
+.feature:hover .demo { translate: 0 -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  @keyframes appear { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes pop { 0%, 100% { scale: 1; } 50% { scale: 1.2; } }
+
+  /* On arrival: the words, then the phone, then the card's two messages one after the other. */
+  .hero-text > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-text > :nth-child(2) { animation-delay: .06s; }
+  .hero-text > :nth-child(3) { animation-delay: .12s; }
+  .hero-text > :nth-child(n+4) { animation-delay: .18s; }
+  .device { animation: rise .8s .15s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-art::before, .hero-art::after { animation: appear .8s both; }
+  .float-card { animation: rise .6s .55s cubic-bezier(.2, .7, .2, 1) both, drift 7s 1.4s ease-in-out infinite; }
+  .float-card .msg { animation: appear .45s cubic-bezier(.2, .7, .2, 1) both; }
+  .float-card .msg:nth-of-type(2) { animation-delay: .9s; }
+  .float-card .msg:nth-of-type(3) { animation-delay: 1.6s; }
+  .screen .count:not(.muted) { animation: pop .5s 1.4s ease-in-out both; }
+
+  /* Further down, each part settles in as it scrolls into view, where the browser can tie motion to scrolling. */
+  @supports (animation-timeline: view()) {
+    .why-points > div, .feature, .facts dt, .facts dd, .steps li, .faq details {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
